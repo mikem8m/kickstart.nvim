@@ -744,34 +744,13 @@ do
     texlab = {
 cmd = { "texlab" },
 filetypes = { "tex", "bib" },
--- root_dir = function(filename)
-      -- return util.path.dirname(filename)
-    -- end,
 settings = {
   texlab = {
-    auxDirectory = ".",
-    bibtexFormatter = "texlab",
     build = {
-      args = { "-pdf", "-interaction=nonstopmode", "-synctex=1", "%f" },
-      executable = "latexmk",
-      forwardSearchAfter = false,
-      onSave = false
+      onSave = false,
+      },
     },
-    chktex = {
-      onEdit = true,
-      onOpenAndSave = false
-    },
-    diagnosticsDelay = 300,
-    formatterLineLength = 80,
-    forwardSearch = {
-      args = {}
-    },
-    latexFormatter = "latexindent",
-    latexindent = {
-      modifyLineBreaks = false
-    }
-  }
-}
+  },
 },
     -- gopls = {},
     -- pyright = {},
@@ -1057,10 +1036,14 @@ do
   -- require 'kickstart.plugins.indent_line'
   -- require 'kickstart.plugins.lint'
   -- require 'kickstart.plugins.autopairs'
-  -- require 'kickstart.plugins.neo-tree'
+  require 'kickstart.plugins.neo-tree'
 
   -- NOTE: You can add your own plugins, configuration, etc. in `lua/custom/plugins/*.lua`.
   --
+  require 'custom.plugins.vimtex'
+  require 'custom.plugins.vim-dap'
+  require 'custom.plugins.overseercstm'
+
   -- For independent modules, uncomment the convenience loader:
   -- require 'custom.plugins'
   --
@@ -1071,7 +1054,6 @@ do
   -- If separate modules need a specific order, require them explicitly instead:
   -- require 'custom.plugins.colorscheme'
   -- require 'custom.plugins.ui'
-  -- require 'custom.plugins.git'
 end
 
 -- The line beneath this is called `modeline`. See `:help modeline`
