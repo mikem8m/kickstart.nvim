@@ -6,6 +6,7 @@ return {
 		return {
 				cmd = { "gcc" },
 				args = { "-g", "-Wall", file, "-o", outfile },
+				strategy = "jobstart",
 				components = {
 					{ "on_output_quickfix", open = true },
 					"default",
